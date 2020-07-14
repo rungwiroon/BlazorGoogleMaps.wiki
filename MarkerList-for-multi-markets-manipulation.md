@@ -1,4 +1,4 @@
-Practical case:
+Sample Practical case:
 
 Better place to start is "OnMapAfterInitAsync" event handler
 
