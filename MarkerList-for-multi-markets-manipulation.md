@@ -1,19 +1,16 @@
 Practical case:
 
 Better place to start is "OnMapAfterInitAsync" event handler:
-a) Retrieve some entities having "marker role", as bus stop from a own
-"business service" (or a JSON file, or other things):
+**a) Retrieve some entities having "marker role"**, as bus stop from a own "business service" (or a JSON file, or other things):
 Stops = gtfsService.Stops[Id]
                    .Values
                    .Where(s => !string.IsNullOrEmpty(s.Code))
                    .ToList();
 
-Our object list need to contains coordinates info and a key to be used to
-designate univocally a Marker (in that case Stop.Id)
+Object list need to contains coordinates info and a key to be used to designate univocally a Marker (in that case Stop.Id)
 
-b) Create a new MarkerList using CreateAsync and relative markerOptions
-(eventually with a title as tooltip for markers, eventually the same or
-different marker icons):
+**b) Create a new MarkerList using CreateAsync and relative markerOptions **(eventually with a title as tooltip for markers, eventually the same or different marker icons):
+```
 stopMarkerList = await MarkerList.CreateAsync
 (
   gtfsMap.JsRuntime,
@@ -26,21 +23,22 @@ stopMarkerList = await MarkerList.CreateAsync
     Visible = false
    })
  );
-If the marker number is big, is strongly recommended to start with "Visible
-= false" -> Markers are already on map, but not visible
 
-c) Define when and what markers show, defining map event event handlers:
+```
+If the marker number is big, is strongly recommended to start with "Visible = false" -> Markers are already on map, but not visible
+
+**c) Define when and what markers show, defining map event event handlers:**
+```
 await map.InteropObject.AddListener("zoom_changed", MapOnBoundsChanged);
 await map.InteropObject.AddListener("dragend", MapOnBoundsChanged);
+```
 
-d) Implements MapOnBoundsChanged similar to:
+**d) Implements MapOnBoundsChanged similar to:**
+```
 private async void MapOnBoundsChanged()
 {
-  //Use a SemaphoreSlim semaphore = new SemaphoreSlim(1, 1); if you need to
-be sure to have a "critical section" where only one thread at time can enter
-  //This is a way to limit the concurrency on markers when user moves "back
-and forth" many times on map -> however zoom changed and drag end are "good
-event filter",
+  //Use a SemaphoreSlim semaphore = new SemaphoreSlim(1, 1); if you need to be sure to have a "critical section" where only one thread at time can enter
+  //This is a way to limit the concurrency on markers when user moves "back and forth" many times on map -> however zoom changed and drag end are "good event filter",
   //only when user stops to move the map the "drag end" event fires.
   await semaphore.WaitAsync();
 
@@ -147,3 +145,5 @@ be enter in the "critical section"
     semaphore.Release();
   }
 }
+
+```
