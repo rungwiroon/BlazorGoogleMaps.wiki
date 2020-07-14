@@ -9,7 +9,7 @@ Stops = gtfsService.Stops[Id]
 
 Object list need to contains coordinates info and a key to be used to designate univocally a Marker (in that case Stop.Id)
 
-**b) Create a new MarkerList using CreateAsync and relative markerOptions **(eventually with a title as tooltip for markers, eventually the same or different marker icons):
+**b) Create a new MarkerList using CreateAsync and relative markerOptions ** (eventually with a title as tooltip for markers, eventually the same or different marker icons):
 ```
 stopMarkerList = await MarkerList.CreateAsync
 (
