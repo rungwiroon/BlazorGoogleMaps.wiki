@@ -1,6 +1,7 @@
 Practical case:
 
-Better place to start is "OnMapAfterInitAsync" event handler:
+Better place to start is "OnMapAfterInitAsync" event handler
+
 **a) Retrieve some entities having "marker role"**, as bus stop from a own "business service" (or a JSON file, or other things):
 Stops = gtfsService.Stops[Id]
                    .Values
