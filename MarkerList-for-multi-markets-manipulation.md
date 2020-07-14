@@ -59,26 +59,20 @@ private async void MapOnBoundsChanged()
       //only id our markers are inside Map Bounds
       {
         //Filter the objects we want to show on map
-        List<GTFSStop> StopsToShow = Stops.Where(s => (s.Latitude >=
-minLatitude) && (s.Latitude <= maxLatitude))
-                                          .Where(s => (s.Longitude >=
-minLongitude) && (s.Longitude <= maxLongitude))
+        List<GTFSStop> StopsToShow = Stops.Where(s => (s.Latitude >= minLatitude) && (s.Latitude <= maxLatitude))
+                                          .Where(s => (s.Longitude >= minLongitude) && (s.Longitude <= maxLongitude))
                                           .ToList();
 
         //Calc the markers that need to be shown and to be hidden
-        List<string> MarkersToShow = StopsToShow.Select(s =>
-s.Id).ToList().Except(VisibleStopMarkers).ToList();
-        List<string> MarkersToHide =
-VisibleStopMarkers.Except(StopsToShow.Select(s => s.Id).ToList()).ToList();
+        List<string> MarkersToShow = StopsToShow.Select(s => s.Id).ToList().Except(VisibleStopMarkers).ToList();
+        List<string> MarkersToHide = VisibleStopMarkers.Except(StopsToShow.Select(s => s.Id).ToList()).ToList();
 
         if (MarkersToShow.Count > 0)
         {
           //Set visibility at true for all needed markers
-          *await stopMarkerList.SetVisibles(MarkersToShow.ToDictionary(e =>
-e, e => true));*
+          *await stopMarkerList.SetVisibles(MarkersToShow.ToDictionary(e => e, e => true));*
 
-          //Add only required event listener (important: only when not yet
-defined)
+          //Add only required event listener (important: only when not yet defined)
           foreach (string key in MarkersToShow)
           {
             *Marker marker = stopMarkerList.Markers[key];*
@@ -89,38 +83,24 @@ defined)
               (*marker.EventListeners["click"].Count == 0*)
             )
             {
-              *await marker.AddListener("click", async () => { await
-OnMarkerClick(key); });*
+              *await marker.AddListener("click", async () => { await OnMarkerClick(key); });*
             }
           }
 
-          //Some new tested methods usable when needed
-
-
-
-
-
-
-
-*//Dictionary<string, LatLngLiteral> markerPositions = await
-stopMarkerList.GetPositions(MarkersToShow);          //Dictionary<string,
-bool> markerClickables = await
-stopMarkerList.GetClickables(MarkersToShow);          //Dictionary<string,
-string> markerCursors = await stopMarkerList.GetCursors(MarkersToShow);
-      //Dictionary<string, bool> markerDraggables = await
-stopMarkerList.GetDraggables(MarkersToShow);          //Dictionary<string,
-string> markerLabels = await stopMarkerList.GetLabels(MarkersToShow);
-    //Dictionary<string, string> markerTitles = await
-stopMarkerList.GetTitles(MarkersToShow);          //Dictionary<string,
-bool> markerVisibles = await stopMarkerList.GetVisibles(MarkersToShow);
-      //Dictionary<string, int> markerZIndexes = await
-stopMarkerList.GetZIndexes(MarkersToShow);*
+//Some tested methods usable when needed
+*//Dictionary<string, LatLngLiteral> markerPositions = await stopMarkerList.GetPositions(MarkersToShow); 
+//Dictionary<string,bool> markerClickables = awaitstopMarkerList.GetClickables(MarkersToShow); 
+//Dictionary<string,string> markerCursors = await stopMarkerList.GetCursors(MarkersToShow);
+//Dictionary<string, bool> markerDraggables = await stopMarkerList.GetDraggables(MarkersToShow);
+//Dictionary<string,string> markerLabels = await stopMarkerList.GetLabels(MarkersToShow);
+//Dictionary<string, string> markerTitles = await stopMarkerList.GetTitles(MarkersToShow);
+//Dictionary<string, bool> markerVisibles = await stopMarkerList.GetVisibles(MarkersToShow);
+//Dictionary<string, int> markerZIndexes = await stopMarkerList.GetZIndexes(MarkersToShow);*
 
           //Set visibility to false to markers to be hidden
           if (MarkersToHide.Count > 0)
           {
-            *await stopMarkerList.SetVisibles(MarkersToHide.ToDictionary(e
-=> e, e => false));*
+            *await stopMarkerList.SetVisibles(MarkersToHide.ToDictionary(e=> e, e => false));*
           }
 
           VisibleStopMarkers = StopsToShow.Select(s => s.Id).ToList();
@@ -129,11 +109,9 @@ stopMarkerList.GetZIndexes(MarkersToShow);*
     }
     else
     {
-      //Zoom is too low? Hide all markers (not usable contents on map due
-to overcrowding when a lot of markers are shown)
+      //Zoom is too low? Hide all markers (not usable contents on map due to overcrowding when a lot of markers are shown)
       {
-        *await stopMarkerList.SetVisibles(VisibleStopMarkers.ToDictionary(e
-=> e, e => false));*
+        *await stopMarkerList.SetVisibles(VisibleStopMarkers.ToDictionary(e=> e, e => false));*
         //Don't forget to clear the list of visible markers!
         VisibleStopMarkers.Clear();
       }
@@ -141,8 +119,7 @@ to overcrowding when a lot of markers are shown)
   }
   finally
   {
-    //Don't forget to release the semaphore, otherwise no other threads can
-be enter in the "critical section"
+    //Don't forget to release the semaphore, otherwise no other threads can be enter in the "critical section"
     semaphore.Release();
   }
 }
